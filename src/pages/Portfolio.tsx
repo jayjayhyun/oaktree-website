@@ -1,50 +1,175 @@
+import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import projects from "../components/Portfolio";
+import WorldMap from "../components/WorldMap";
+import OaksJourney from "../components/OaksJourney";
+
+type Project = (typeof projects)[number];
+
+const ProjectCard = ({
+  project,
+  index,
+  open,
+  onToggle,
+}: {
+  project: Project;
+  index: number;
+  open: boolean;
+  onToggle: () => void;
+}) => {
+  return (
+    <li className="flex">
+      <article className="flex w-full flex-col rounded-2xl border border-gray-200 bg-white p-6 text-gray-900 sm:p-8 md:min-h-[26rem]">
+        <div className="relative flex flex-1 flex-col">
+          {/* Project number and status */}
+          <div className="flex items-center justify-between">
+
+            <span className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-3 py-1 text-xs font-medium text-gray-700">
+              <span className="h-2 w-2 rounded-full bg-green-600" />
+              {project.stage}
+            </span>
+          </div>
+
+          {/* Category */}
+          <p
+            className={`mt-10 text-sm text-gray-500 ${
+              open ? "" : "truncate"
+            }`}
+          >
+            {project.category}
+          </p>
+
+          {/* Logo and project name */}
+          <div className="mt-1 flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white">
+              {project.logo ? (
+                <img
+                  src={project.logo}
+                  alt={`${project.name} logo`}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="text-lg font-bold text-green-600"
+                >
+                  {project.name.charAt(0)}
+                </span>
+              )}
+            </div>
+
+            <h2
+              className={`min-w-0 text-2xl font-bold text-gray-900 ${
+                open ? "" : "line-clamp-2"
+              }`}
+            >
+              {project.name}
+            </h2>
+          </div>
+
+          {/* Tagline */}
+          <p
+            className={`mt-2 font-medium text-green-700 ${
+              open ? "" : "line-clamp-3"
+            }`}
+          >
+            {project.tagline}
+          </p>
+
+          {/* Summary */}
+          <p
+            className={`mt-3 text-sm leading-relaxed text-gray-600 ${
+              open ? "" : "line-clamp-3"
+            }`}
+          >
+            {project.summary}
+          </p>
+
+          {/* Expandable details */}
+          <div
+            id={`details-${index}`}
+            aria-hidden={!open}
+            className={`grid transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none ${
+              open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+            }`}
+          >
+            <div className="overflow-hidden">
+              <p className="mt-5 border-t border-gray-200 pt-4 text-sm leading-relaxed text-gray-600">
+                {project.details}
+              </p>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={`details-${index}`}
+              onClick={onToggle}
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-900 transition-colors hover:border-gray-900 hover:bg-gray-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
+            >
+              {open ? "Show less" : "Read more"}
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  open ? "rotate-45" : ""
+                }`}
+              >
+                <path
+                  d="M10 4v12M4 10h12"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
+            >
+              Visit site
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                className="h-4 w-4"
+              >
+                <path
+                  d="M8 5H5.5A1.5 1.5 0 0 0 4 6.5v8A1.5 1.5 0 0 0 5.5 16h8a1.5 1.5 0 0 0 1.5-1.5V12M11 4h5v5M16 4l-7 7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+              <span className="sr-only">
+                (opens in a new tab)
+              </span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </li>
+  );
+};
+
+
+/* ================= the page ================= */
 const Portfolio = () => {
-  // const [expandedProject, setExpandedProject] = useState<number | null>(null);
-
-  // const projects = [
-  //   {
-  //     id: 1,
-  //     name: 'TechFlow Solutions',
-  //     industry: 'SaaS Platform',
-  //     country: 'United States',
-  //     stage: 'Series B',
-  //     involvement: 'Co-founder & Lead Investor',
-  //     description:
-  //       'AI-powered workflow automation platform that helps enterprise teams streamline their operations and increase productivity by up to 40%.',
-  //     fullDescription:
-  //       'TechFlow Solutions revolutionizes how enterprise teams manage their workflows through advanced AI automation. The platform integrates with existing tools and learns from user behavior to suggest optimizations and automate repetitive tasks. Since launch, TechFlow has processed over 10 million workflows and saved companies an estimated 2 million hours of manual work.',
-  //     metrics: {
-  //       users: '50,000+',
-  //       revenue: '$10M ARR',
-  //       growth: '300% YoY',
-  //       employees: '85',
-  //     },
-  //     image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg',
-  //   },
-  //   // ... other projects (same as your data)
-  // ];
-
-  // const toggleExpanded = (projectId: number) => {
-  //   setExpandedProject(expandedProject === projectId ? null : projectId);
-  // };
-
-  // const getStageColor = (stage: string) => {
-  //   switch (stage) {
-  //     case 'Seed':
-  //       return 'bg-blue-100 text-blue-800';
-  //     case 'Series A':
-  //       return 'bg-green-100 text-green-800';
-  //     case 'Series B':
-  //       return 'bg-purple-100 text-purple-800';
-  //     case 'Series C':
-  //       return 'bg-orange-100 text-orange-800';
-  //     default:
-  //       return 'bg-gray-100 text-gray-800';
-  //   }
-  // };
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen pt-20 ">
+    <div className="min-h-screen pt-20">
       {/* Hero Banner */}
       <section className="relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
@@ -56,86 +181,26 @@ const Portfolio = () => {
           </h1>
         </div>
       </section>
-
-      {/* Portfolio Projects */}
-      <section className="py-20 pt-40 relative z-10">
-        {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Our Portfolio</h2>
-          </div>
-
-          <div className="space-y-8">
-            {projects.map((project) => (
-              <div key={project.id} className="rounded-2xl border overflow-hidden hover:bg-green-50 transition-colors">
-                <div className="p-8">
-                  <div className="flex flex-col lg:flex-row gap-8">
-                    <div className="lg:w-full">
-                      <div className="flex flex-wrap items-start justify-between mb-4">
-                        <h3 className="text-2xl font-bold text-gray-900 mb-2">{project.name}</h3>
-                        <button
-                          onClick={() => toggleExpanded(project.id)}
-                          className="flex items-center text-emerald-800 hover:text-emerald-600 transition-colors"
-                          aria-expanded={expandedProject === project.id}
-                          aria-controls={`project-desc-${project.id}`}
-                        >
-                          {expandedProject === project.id ? (
-                            <>
-                              <span className="mr-2">Show Less</span>
-                              <ChevronUp size={20} />
-                            </>
-                          ) : (
-                            <>
-                              <span className="mr-2">Read More</span>
-                              <ChevronDown size={20} />
-                            </>
-                          )}
-                        </button>
-                      </div>
-
-                      {expandedProject === project.id && (
-                        <>
-                          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6 text-gray-600 text-sm">
-                            <div className="flex items-center">
-                              <Building size={16} className="mr-3 text-emerald-800" />
-                              <span className="font-medium block">Industry:</span>
-                              <span className="ml-1">{project.industry}</span>
-                            </div>
-                            <div className="flex items-center">
-                              <MapPin size={16} className="mr-2 text-emerald-800" />
-                              <span className="font-medium">Country:</span>
-                              <span className="ml-1">{project.country}</span>
-                            </div>
-                            <div className="flex items-center">
-                              <TrendingUp size={16} className="mr-2 text-emerald-800" />
-                              <span className="font-medium">Stage:</span>
-                              <span className={`ml-1 px-2 py-1 rounded-full text-xs font-medium ${getStageColor(project.stage)}`}>
-                                {project.stage}
-                              </span>
-                            </div>
-                            <div className="flex items-center">
-                              <Users size={16} className="mr-2 text-emerald-800" />
-                              <span className="font-medium">Role:</span>
-                              <span className="ml-1 text-xs">{project.involvement}</span>
-                            </div>
-                          </div>
-
-                          <p
-                            id={`project-desc-${project.id}`}
-                            className="text-gray-700 leading-relaxed mb-6"
-                          >
-                            {project.fullDescription}
-                          </p>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <section className=" pb-20 relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ul className="mt-32 grid items-start gap-6 md:grid-cols-3">
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={project.name}
+                project={project}
+                index={index}
+                open={openIndex === index}
+                onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+              />
             ))}
-          </div>
-        </div> */}
-        <p className="text-center text-gray-500">working in progress</p>
+          </ul>
+        </div>
       </section>
+      {/* Oak */}
+      <OaksJourney />
+      {/* World map */}
+      <WorldMap />
+      {/* Portfolio Projects */}
     </div>
   );
 };

@@ -140,8 +140,6 @@ const handleClick = (job: Job) => {
   </div>
 ))}
 
-
-
           <AnimatePresence>
             {selectedJob && (
               <motion.div
