@@ -6,6 +6,7 @@ import WhoWeAre from './pages/WhoWeAre';
 import HowWeBuild from './pages/HowWeBuild';
 import Portfolio from './pages/Portfolio';
 import JoinUs from './pages/JoinUs';
+
 // import ScrollSmoother from "gsap/ScrollSmoother";
 // import ScrollTrigger from "gsap/ScrollTrigger";
 
@@ -69,6 +70,8 @@ function App() {
                   <Route path="/join-us" element={<JoinUs />} />
                   <Route path="/privacy-policy" element={<Policy />} />
                   <Route path="/job-detail" element={<JobDetail />} />
+                  <Route path="/portfolio" element={<Portfolio />} />
+                  <Route path="/portfolio/:slug" element={<Portfolio />} /> 
                 </Routes>
                 <Footer />
                 {/* </div>
